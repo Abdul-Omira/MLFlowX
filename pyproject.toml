@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlflowx"
+version = "0.1.0"
+description = "Universal, Modular, and Hyper-Extensible ML Pipeline Toolkit"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "MLFlowX Contributors" }]
+license = { file = "LICENSE" }
+keywords = ["machine-learning", "pipelines", "ml", "fastapi", "tracking", "orchestration"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Intended Audience :: Developers",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "pydantic>=2.5",
+  "networkx>=3.1",
+  "typer>=0.9",
+  "rich>=13.0",
+  "fastapi>=0.110",
+  "uvicorn>=0.22",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+sklearn = ["scikit-learn>=1.1"]
+pytorch = ["torch>=2.0"]
+tensorflow = ["tensorflow>=2.12"]
+huggingface = ["transformers>=4.40"]
+# Executors and deploy clients
+ray = ["ray>=2.5"]
+dask = ["dask[delayed]>=2024.1.0"]
+deploy = ["requests>=2.31", "boto3>=1.28"]
+all = [
+  "scikit-learn>=1.1",
+  "torch>=2.0",
+  "tensorflow>=2.12",
+  "transformers>=4.40",
+  "ray>=2.5",
+  "dask[delayed]>=2024.1.0",
+  "requests>=2.31",
+  "boto3>=1.28",
+]
+
+[project.scripts]
+mlflowx = "mlflowx.cli.main:app"
+
+[project.urls]
+Homepage = "https://github.com/Abdul-Omira/MLFlowX"
+Repository = "https://github.com/Abdul-Omira/MLFlowX"
+Issues = "https://github.com/Abdul-Omira/MLFlowX/issues"
+
+[project.entry-points."mlflowx.plugins"]
+example = "mlflowx.plugins.registry:registry.create"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-select = ["I"]

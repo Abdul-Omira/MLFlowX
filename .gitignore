@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.build/
+
+# Node / UI
+node_modules/
+
+# Environments
+.venv/
+.env
+
+# Local cache and tracking
+.mlflowx/
+
+# Editors
+.vscode/
+.DS_Store
+
+# Build artifacts
+build/
+dist/
+
+# History scratch files
+HISTORY_NOTES.md

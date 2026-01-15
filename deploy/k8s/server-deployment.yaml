@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mlflowx-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mlflowx-server
+  template:
+    metadata:
+      labels:
+        app: mlflowx-server
+    spec:
+      containers:
+        - name: server
+          image: your-docker/mlflowx:latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: MLFLOWX_WORKDIR
+              value: /data/mlflowx
+            - name: MLFLOWX_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: mlflowx-secrets
+                  key: apiToken
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: mlflowx-data-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mlflowx-server
+spec:
+  type: ClusterIP
+  selector:
+    app: mlflowx-server
+  ports:
+    - port: 8000
+      targetPort: 8000
+

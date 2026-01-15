@@ -1,0 +1,135 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MLFlowX Dashboard</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 2rem; }
+      code { background: #f3f3f3; padding: 2px 4px; border-radius: 4px; }
+      .card { border: 1px solid #ddd; padding: 1rem; margin-bottom: 1rem; border-radius: 8px; }
+      .tooltip { position: absolute; padding: 4px 6px; background: rgba(0,0,0,0.8); color:#fff; font-size:12px; border-radius:4px; pointer-events:none; display:none; }
+    </style>
+  </head>
+  <body>
+    <h1>MLFlowX Dashboard</h1>
+    <div class="card">
+      <h2>Settings</h2>
+      <div>
+        <label>API Token (stored locally): <input id="apiToken" type="password" placeholder="Bearer token" style="min-width:300px;" /></label>
+        <small style="margin-left:8px;">Used for protected write endpoints</small>
+        <button id="clearTokenBtn" style="margin-left:8px;">Clear token</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Experiments</h2>
+      <div>
+        <label>Tag filter: <input id="tagFilter" placeholder="tag key" /></label>
+      </div>
+      <div>
+        <label>Metric: <input id="metricKey" placeholder="metric key (e.g. accuracy)" /></label>
+        <label>Op: <select id="metricOp"><option>gte</option><option>lte</option><option>gt</option><option>lt</option><option>eq</option></select></label>
+        <label>Value: <input id="metricVal" type="number" step="any" placeholder="0.0" /></label>
+        <button id="resetFiltersBtn">Reset filters & selections</button>
+        <label style="margin-left:12px;"><input type="checkbox" id="smoothMetrics" /> Smooth metrics</label>
+      </div>
+      <div style="margin-top:6px;">
+        <label>Preset name: <input id="presetName" placeholder="my-preset" /></label>
+        <button id="savePresetBtn">Save preset</button>
+        <label style="margin-left:8px;">Load: <select id="presetSelect"></select></label>
+        <button id="applyPresetBtn">Apply</button>
+        <button id="deletePresetBtn">Delete</button>
+      </div>
+      <ul id="experiments"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Runs</h2>
+      <div>
+        <label><input type="checkbox" id="showFavOnly" /> Show favorites only</label>
+        <label style="margin-left:12px;"><input type="checkbox" id="showSelectedOnly" /> Show selected only</label>
+        <button id="selectAllBtn" style="margin-left:12px;">Select all</button>
+        <button id="selectNoneBtn" style="margin-left:6px;">Select none</button>
+      </div>
+      <div style="margin-top:6px;">
+        <label>Search run_id: <input id="runSearch" placeholder="substring" /></label>
+        <label style="margin-left:12px;">Start from: <input type="datetime-local" id="startFrom" /></label>
+        <label style="margin-left:12px;">Start to: <input type="datetime-local" id="startTo" /></label>
+      </div>
+      <div id="runs">Select an experiment</div>
+      <div style="margin-top:6px;">
+        <label>Page size: <input id="pageSize" type="number" min="1" value="50" style="width:70px;" /></label>
+        <button id="prevPageBtn">Prev</button>
+        <span id="pageInfo"></span>
+        <button id="nextPageBtn">Next</button>
+      </div>
+      <div>
+        <strong>Selected:</strong> <span id="selectedCount">0</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Runs Table</h2>
+      <div style="margin-bottom:8px;">
+        <button id="exportRunsCsvBtn">Export visible runs (CSV)</button>
+        <button id="downloadSelectedJsonBtn" style="margin-left:8px;">Download selected runs (JSON)</button>
+        <button id="exportServerCsvBtn" style="margin-left:8px;">Server CSV export (filters)</button>
+      </div>
+      <div style="margin-bottom:6px;">
+        <label>Tag equals (key=value, comma-separated): <input id="tagEq" placeholder="env=prod,team=ml" style="min-width:280px;"/></label>
+        <span id="tagChips" style="margin-left:8px;"></span>
+        <div style="margin-top:6px;">
+          <strong>Quick tags:</strong>
+          <button class="chipBtn" data-chip="env=prod">env=prod</button>
+          <button class="chipBtn" data-chip="env=staging">env=staging</button>
+          <button class="chipBtn" data-chip="team=ml">team=ml</button>
+          <button class="chipBtn" data-chip="owner=you">owner=you</button>
+        </div>
+      </div>
+      <div id="runsCols" style="margin-bottom:6px;"></div>
+      <div style="overflow:auto;">
+        <table id="runsTable" border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse; min-width:600px;">
+          <!-- dynamically rendered -->
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Run Detail</h2>
+      <div id="runDetail">Select a run</div>
+      <div id="runMetricTabs" style="margin:8px 0;"></div>
+      <canvas id="runChart" width="800" height="240"></canvas>
+      <div id="runLegend"></div>
+    </div>
+
+    <div class="card">
+      <h2>Run Pipeline</h2>
+      <label>Name: <input id="pipeName" placeholder="registered pipeline name" /></label>
+      <label>Experiment: <input id="pipeExp" placeholder="default" /></label>
+      <button onclick="runPipelineOnce()">Run once</button>
+    </div>
+
+    <div class="card">
+      <h2>Schedules</h2>
+      <label>Name: <input id="schedName" placeholder="registered pipeline name" /></label>
+      <label>Experiment: <input id="schedExp" placeholder="default" /></label>
+      <label>Interval (s): <input id="schedInterval" type="number" value="60" /></label>
+      <button onclick="createSchedule()">Create schedule</button>
+      <ul id="schedules"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Compare Runs</h2>
+      <label>Metric: <select id="compareMetric"></select></label>
+      <canvas id="runCompareChart" width="800" height="240"></canvas>
+      <div id="compareLegend"></div>
+      <div style="margin-top:8px;">
+        <button onclick="exportComparisonJSON()">Export JSON</button>
+        <button onclick="exportComparisonCSV()">Export CSV</button>
+      </div>
+    </div>
+
+    <div id="tooltip" class="tooltip"></div>
+    <script src="app.js"></script>
+  </body>
+  </html>
