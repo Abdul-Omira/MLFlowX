@@ -5,13 +5,37 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mlflowx"
 version = "0.1.0"
-description = "Universal, Modular, and Hyper-Extensible ML Pipeline Toolkit"
+description = "Universal, Modular, and Hyper-Extensible ML Pipeline Toolkit - Framework-agnostic DAG engine for orchestrating production ML/AI workflows"
 readme = "README.md"
 requires-python = ">=3.9"
-authors = [{ name = "MLFlowX Contributors" }]
+authors = [
+  { name = "Abdulwahab Omira", email = "abdulwahab.omira@gmail.com" }
+]
+maintainers = [
+  { name = "Abdulwahab Omira", email = "abdulwahab.omira@gmail.com" }
+]
 license = { file = "LICENSE" }
-keywords = ["machine-learning", "pipelines", "ml", "fastapi", "tracking", "orchestration"]
+keywords = [
+  "machine-learning",
+  "mlops",
+  "pipelines",
+  "dag",
+  "orchestration",
+  "workflow",
+  "fastapi",
+  "experiment-tracking",
+  "model-deployment",
+  "pytorch",
+  "tensorflow",
+  "scikit-learn",
+  "huggingface",
+  "ray",
+  "dask",
+  "monitoring",
+  "reproducibility"
+]
 classifiers = [
+  "Development Status :: 3 - Alpha",
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python",
   "Programming Language :: Python :: 3",
@@ -21,7 +45,12 @@ classifiers = [
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Operating System :: OS Independent",
+  "Environment :: Web Environment",
 ]
 dependencies = [
   "pydantic>=2.5",
@@ -59,7 +88,11 @@ mlflowx = "mlflowx.cli.main:app"
 [project.urls]
 Homepage = "https://github.com/Abdul-Omira/MLFlowX"
 Repository = "https://github.com/Abdul-Omira/MLFlowX"
-Issues = "https://github.com/Abdul-Omira/MLFlowX/issues"
+Documentation = "https://github.com/Abdul-Omira/MLFlowX/tree/main/docs"
+"Bug Tracker" = "https://github.com/Abdul-Omira/MLFlowX/issues"
+"Discussion Forum" = "https://github.com/Abdul-Omira/MLFlowX/discussions"
+"Source Code" = "https://github.com/Abdul-Omira/MLFlowX"
+Changelog = "https://github.com/Abdul-Omira/MLFlowX/blob/main/CHANGELOG.md"
 
 [project.entry-points."mlflowx.plugins"]
 example = "mlflowx.plugins.registry:registry.create"
