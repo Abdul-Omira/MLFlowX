@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, Any
+from typing import Any
 
 from ...core import Pipeline
 from ...core.context import Context
@@ -11,28 +11,21 @@ from ...core.context import Context
 class RayExecutor:
     pipeline: Pipeline
 
-    def run(self, inputs: Dict[str, Any], *, run=None) -> Dict[str, Any]:
+    def run(self, inputs: dict[str, Any], *, run=None) -> dict[str, Any]:
         import importlib
 
         ray = importlib.import_module("ray")
 
         @ray.remote
-        def _invoke(node_name: str, state: Dict[str, Any]) -> Dict[str, Any]:
+        def _invoke(node_name: str, state: dict[str, Any]) -> dict[str, Any]:
             # Minimal: invoke node sequentially through pipeline context
             node = self.pipeline.dag.nodes[node_name]
             ctx = Context(run=run, step=node_name, config=node.config or {})
             return self.pipeline._invoke(node, state, ctx)  # type: ignore[arg-type]
 
         state = dict(inputs)
-        # Execute per topological level in parallel
+        # Execute per topological layer in parallel (BFS by in-degree)
         g = self.pipeline.dag.graph()
-        levels: Dict[int, list[str]] = {}
-        # simple level calculation via longest path length to node
-        import networkx as nx
-        for n in nx.topological_sort(g):
-            preds = list(g.predecessors(n))
-            lvl = 0 if not preds else max(levels.get(k, [0]) and [0])  # placeholder
-        # Better: compute layer by in-degree iteration
         frontier = [n for n in g.nodes() if g.in_degree(n) == 0]
         visited = set()
         layer_idx = 0

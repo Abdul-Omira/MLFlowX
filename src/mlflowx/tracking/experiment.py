@@ -2,10 +2,11 @@ from __future__ import annotations
 
 import json
 import time
+from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, Any, Iterator
+from typing import Any
 
 from ..config import get_settings
 
@@ -17,19 +18,15 @@ class Run:
     started_at: float
     ended_at: float | None = None
     status: str = "running"
-    metrics: Dict[str, float] = field(default_factory=dict)
-    metric_history: Dict[str, list] = field(default_factory=dict)
-    params: Dict[str, Any] = field(default_factory=dict)
-    tags: Dict[str, str] = field(default_factory=dict)
+    metrics: dict[str, float] = field(default_factory=dict)
+    metric_history: dict[str, list] = field(default_factory=dict)
+    params: dict[str, Any] = field(default_factory=dict)
+    tags: dict[str, str] = field(default_factory=dict)
     events: list[dict] = field(default_factory=list)
 
     @property
     def path(self) -> Path:
         return get_settings().tracking_dir / self.experiment / self.run_id
-
-    def log_metric(self, key: str, value: float) -> None:
-        self.metrics[key] = value
-        self._persist()
 
     def log_param(self, key: str, value: Any) -> None:
         self.params[key] = value
@@ -59,7 +56,7 @@ class Run:
                 indent=2,
             )
 
-    def log_event(self, payload: Dict[str, Any]) -> None:
+    def log_event(self, payload: dict[str, Any]) -> None:
         self.events.append(payload)
         self._persist()
 

@@ -1,36 +1,38 @@
 from __future__ import annotations
 
+import logging
+
 from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-import logging
+
 try:
-    from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
+    from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
 except Exception:  # pragma: no cover
     Counter = None  # type: ignore
     Histogram = None  # type: ignore
     def generate_latest():
         return b""
     CONTENT_TYPE_LATEST = "text/plain"
-from fastapi.staticfiles import StaticFiles
-from pathlib import Path
 import json
-
-from ..config import get_settings
-from ..spec import load_pipeline
-from ..visual.dag_editor import export_to_json as export_visual
-from ..registry import PipelineRegistry
-from ..scheduling import Scheduler
-from ..core.cache import DiskCache
-from ..core import Pipeline
-from ..tracking import Experiment
+import os
 import threading
 import time
 import uuid
-import os
+from pathlib import Path
+
+from fastapi.staticfiles import StaticFiles
+
+from ..config import get_settings
+from ..core.cache import DiskCache
+from ..registry import PipelineRegistry
+from ..scheduling import Scheduler
+from ..spec import load_pipeline
+from ..tracking import Experiment
+
 try:
     from slowapi import Limiter
-    from slowapi.util import get_remote_address
     from slowapi.errors import RateLimitExceeded
+    from slowapi.util import get_remote_address
 except Exception:  # pragma: no cover - optional
     Limiter = None  # type: ignore
 
@@ -107,8 +109,8 @@ def create_app() -> FastAPI:
     def runs(
         experiment: str,
         tag: str | None = None,
-        tag_key: str | None = Query(default=None, description="Filter where tag key exists"),
-        param_key: str | None = Query(default=None, description="Filter where param key exists"),
+        tag_key: str | None = None,
+        param_key: str | None = None,
         limit: int = 100,
         metric_key: str | None = None,
         op: str | None = None,
@@ -116,7 +118,7 @@ def create_app() -> FastAPI:
         run_id_substr: str | None = None,
         start_from: float | None = None,
         start_to: float | None = None,
-        tag_eq: list[str] | None = Query(default=None, description="Filter tags as key=value; repeatable"),
+        tag_eq: list[str] | None = None,
     ):
         start_t = time.time()
         base = get_settings().tracking_dir / experiment
@@ -223,7 +225,7 @@ def create_app() -> FastAPI:
         run_id_substr: str | None = None,
         start_from: float | None = None,
         start_to: float | None = None,
-        tag_eq: list[str] | None = Query(default=None, description="Filter tags as key=value; repeatable"),
+        tag_eq: list[str] | None = None,
     ):
         """Return compact, flattened records for BI tools.
 
