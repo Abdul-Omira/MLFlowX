@@ -1,14 +1,13 @@
 from __future__ import annotations
 
 import importlib
-from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 import yaml
+from pydantic import BaseModel, Field, ValidationError
 
 from ..core import DAG, Node, Pipeline
-from pydantic import BaseModel, Field, ValidationError
 
 
 def _load_callable(path: str):
@@ -23,15 +22,15 @@ def _load_callable(path: str):
 class NodeSpec(BaseModel):
     name: str
     fn: Any
-    description: Optional[str] = ""
-    config: Dict[str, Any] = Field(default_factory=dict)
-    outputs: Optional[List[str]] = None
-    cache_keys: Optional[List[str]] = None
+    description: str | None = ""
+    config: dict[str, Any] = Field(default_factory=dict)
+    outputs: list[str] | None = None
+    cache_keys: list[str] | None = None
 
 
 class PipelineSpec(BaseModel):
-    nodes: List[NodeSpec]
-    edges: List[List[str]] = Field(default_factory=list)
+    nodes: list[NodeSpec]
+    edges: list[list[str]] = Field(default_factory=list)
 
 
 def load_pipeline(path: str | Path) -> Pipeline:
@@ -41,7 +40,7 @@ def load_pipeline(path: str | Path) -> Pipeline:
     except ValidationError as e:
         raise ValueError(f"Invalid pipeline spec: {e}")
     dag = DAG()
-    name_to_node: Dict[str, Node] = {}
+    name_to_node: dict[str, Node] = {}
     for nd in spec.nodes:
         fn = _load_callable(nd.fn) if isinstance(nd.fn, str) else nd.fn
         node = Node(

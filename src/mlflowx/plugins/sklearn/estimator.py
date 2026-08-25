@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Dict
+from typing import Any
 
 
 @dataclass
 class SklearnEstimator:
     model_cls: str
-    params: Dict[str, Any]
+    params: dict[str, Any]
 
     def _load_cls(self):
         # Lazy import to avoid hard dependency

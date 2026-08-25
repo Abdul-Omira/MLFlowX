@@ -1,6 +1,6 @@
 from textwrap import dedent
+
 from typer.testing import CliRunner
-from pathlib import Path
 
 from mlflowx.cli.main import app
 from mlflowx.registry import PipelineRegistry

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Dict, List
+from typing import Any
 
 
 @dataclass
@@ -10,7 +10,7 @@ class VertexAIDeployer:
     timeout: float = 10.0
     auth_bearer: str | None = None
 
-    def predict(self, instances: List[Any]) -> Dict[str, Any]:
+    def predict(self, instances: list[Any]) -> dict[str, Any]:
         import requests
 
         headers = {"Content-Type": "application/json"}

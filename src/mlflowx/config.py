@@ -1,9 +1,10 @@
 from __future__ import annotations
 
+import logging
 import os
 from pathlib import Path
+
 from pydantic import BaseModel
-import logging
 
 
 class Settings(BaseModel):

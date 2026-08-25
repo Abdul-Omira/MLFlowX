@@ -6,7 +6,6 @@ Planned: schema definitions for nodes/edges, basic layout, and export/import.
 """
 
 from dataclasses import dataclass
-from typing import List
 
 
 @dataclass
@@ -21,7 +20,7 @@ class VisualEdge:
     target: str
 
 
-def export_to_json(nodes: List[VisualNode], edges: List[VisualEdge]) -> dict:
+def export_to_json(nodes: list[VisualNode], edges: list[VisualEdge]) -> dict:
     return {
         "nodes": [n.__dict__ for n in nodes],
         "edges": [e.__dict__ for e in edges],

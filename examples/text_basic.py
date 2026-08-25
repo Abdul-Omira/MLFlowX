@@ -5,10 +5,10 @@ from __future__ import annotations
 def main():
     try:
         from sklearn.feature_extraction.text import TfidfVectorizer
+        from sklearn.metrics import accuracy_score
+        from sklearn.model_selection import train_test_split
         from sklearn.pipeline import make_pipeline
         from sklearn.svm import LinearSVC
-        from sklearn.model_selection import train_test_split
-        from sklearn.metrics import accuracy_score
     except Exception:
         raise SystemExit("scikit-learn is required for this example")
 

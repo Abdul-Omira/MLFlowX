@@ -20,7 +20,7 @@ def test_metric_history_logged_with_context(tmp_path, monkeypatch):
         dag.add_edge("a", "b")
         Pipeline(dag).run({}, run=r)
 
-    import json, os
+    import json
     run_dir = next((tmp_path / "tracking" / "hist-exp").iterdir())
     data = json.loads((run_dir / "run.json").read_text())
     series = data["metric_history"]["loss"]

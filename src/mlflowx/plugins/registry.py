@@ -1,13 +1,14 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Dict, Callable
 from importlib import metadata
+from typing import Any
 
 
 @dataclass
 class PluginRegistry:
-    entrypoints: Dict[str, Callable[..., Any]] = field(default_factory=dict)
+    entrypoints: dict[str, Callable[..., Any]] = field(default_factory=dict)
 
     def register(self, name: str, factory: Callable[..., Any]) -> None:
         if name in self.entrypoints:

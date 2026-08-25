@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import threading
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable, Optional
 
 
 @dataclass
@@ -14,7 +14,7 @@ class Scheduler:
 
     interval_sec: float
     fn: Callable[[], None]
-    _timer: Optional[threading.Timer] = None
+    _timer: threading.Timer | None = None
     _running: bool = False
 
     def _tick(self):

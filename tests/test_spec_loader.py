@@ -1,4 +1,3 @@
-from pathlib import Path
 from textwrap import dedent
 
 from mlflowx.spec import load_pipeline

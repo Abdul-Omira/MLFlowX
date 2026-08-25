@@ -1,18 +1,20 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Dict, List, Set, Any, Callable
+from typing import Any
+
 import networkx as nx
 
-from .node import Node
-from .context import Context
 from .cache import DiskCache
+from .context import Context
+from .node import Node
 
 
 @dataclass
 class DAG:
-    nodes: Dict[str, Node] = field(default_factory=dict)
-    edges: Set[tuple[str, str]] = field(default_factory=set)
+    nodes: dict[str, Node] = field(default_factory=dict)
+    edges: set[tuple[str, str]] = field(default_factory=set)
 
     def add_node(self, node: Node) -> None:
         if node.name in self.nodes:
@@ -34,19 +36,19 @@ class DAG:
             raise ValueError("Graph contains a cycle")
         return g
 
-    def topological_order(self) -> List[str]:
+    def topological_order(self) -> list[str]:
         return list(nx.topological_sort(self.graph()))
 
 
 @dataclass
 class Pipeline:
     dag: DAG
-    on_step: Callable[[str, Dict[str, Any]], None] | None = None
+    on_step: Callable[[str, dict[str, Any]], None] | None = None
     cache: DiskCache | None = None
     retries: int = 0
 
-    def run(self, initial: Dict[str, Any], *, run=None) -> Dict[str, Any]:
-        state: Dict[str, Any] = dict(initial)
+    def run(self, initial: dict[str, Any], *, run=None) -> dict[str, Any]:
+        state: dict[str, Any] = dict(initial)
         for node_name in self.dag.topological_order():
             node = self.dag.nodes[node_name]
             ctx = Context(run=run, step=node_name, config=node.config or {})
@@ -54,7 +56,7 @@ class Pipeline:
             if node.cache_keys:
                 cache_key_inputs = {k: state.get(k) for k in node.cache_keys}
             else:
-                cache_key_inputs = {k: state.get(k) for k in state.keys()}
+                cache_key_inputs = {k: state.get(k) for k in state}
             cached = self.cache.get(node_name, cache_key_inputs) if self.cache else None
             if cached is not None:
                 outputs = cached
@@ -76,7 +78,7 @@ class Pipeline:
         return state
 
     @staticmethod
-    def _invoke(node: Node, inputs: Dict[str, Any], ctx: Context) -> Dict[str, Any]:
+    def _invoke(node: Node, inputs: dict[str, Any], ctx: Context) -> dict[str, Any]:
         # Support fn(inputs) and fn(inputs, ctx)
         import inspect
 
@@ -85,7 +87,7 @@ class Pipeline:
             return node.fn(inputs, ctx)
         return node.fn(inputs)
 
-    def _run_with_retries(self, node: Node, state: Dict[str, Any], ctx: Context) -> Dict[str, Any]:
+    def _run_with_retries(self, node: Node, state: dict[str, Any], ctx: Context) -> dict[str, Any]:
         attempts = self.retries + 1
         last_err = None
         for _ in range(attempts):

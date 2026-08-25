@@ -4,7 +4,7 @@ import hashlib
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, Any
+from typing import Any
 
 from ..config import get_settings
 
@@ -22,14 +22,14 @@ class DiskCache:
     def root(self) -> Path:
         return (self.base or get_settings().workdir) / ".cache"
 
-    def get(self, node: str, inputs: Dict[str, Any]) -> Dict[str, Any] | None:
+    def get(self, node: str, inputs: dict[str, Any]) -> dict[str, Any] | None:
         h = _stable_hash(inputs)
         f = self.root / node / f"{h}.json"
         if f.exists():
             return json.loads(f.read_text())
         return None
 
-    def put(self, node: str, inputs: Dict[str, Any], outputs: Dict[str, Any]) -> None:
+    def put(self, node: str, inputs: dict[str, Any], outputs: dict[str, Any]) -> None:
         h = _stable_hash(inputs)
         d = self.root / node
         d.mkdir(parents=True, exist_ok=True)

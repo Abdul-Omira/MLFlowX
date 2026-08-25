@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, Any
+from typing import Any
 
 from .dag import Pipeline
 
@@ -10,6 +10,6 @@ from .dag import Pipeline
 class LocalExecutor:
     pipeline: Pipeline
 
-    def run(self, inputs: Dict[str, Any]) -> Dict[str, Any]:
+    def run(self, inputs: dict[str, Any]) -> dict[str, Any]:
         return self.pipeline.run(inputs)
 

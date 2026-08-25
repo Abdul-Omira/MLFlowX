@@ -1,7 +1,6 @@
-from pathlib import Path
 from fastapi.testclient import TestClient
+
 from mlflowx.server import create_app
-from pathlib import Path as _P
 
 
 def test_server_health():

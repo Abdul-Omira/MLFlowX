@@ -5,7 +5,7 @@ from __future__ import annotations
 Runs a simple pipeline: load -> split -> train -> eval
 """
 
-from mlflowx.core import Node, DAG, Pipeline, LocalExecutor
+from mlflowx.core import DAG, LocalExecutor, Node, Pipeline
 from mlflowx.tracking import Experiment
 
 

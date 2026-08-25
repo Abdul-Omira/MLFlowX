@@ -1,6 +1,5 @@
-import time
 import sys
-from pathlib import Path
+import time
 from textwrap import dedent
 
 from fastapi.testclient import TestClient

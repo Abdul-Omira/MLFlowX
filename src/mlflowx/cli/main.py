@@ -2,15 +2,15 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+
 import typer
 from rich import print
 
 from ..config import get_settings
-from ..tracking import Experiment
+from ..registry import PipelineRegistry
 from ..server.app import create_app
 from ..spec import load_pipeline
-from ..registry import PipelineRegistry
-
+from ..tracking import Experiment
 
 app = typer.Typer(help="MLFlowX CLI")
 

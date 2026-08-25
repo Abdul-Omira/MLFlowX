@@ -1,6 +1,6 @@
-from .node import Node
+from .context import Context
 from .dag import DAG, Pipeline
 from .executor import LocalExecutor
-from .context import Context
+from .node import Node
 
-__all__ = ["Node", "DAG", "Pipeline", "LocalExecutor", "Context"]
+__all__ = ["DAG", "Context", "LocalExecutor", "Node", "Pipeline"]

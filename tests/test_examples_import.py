@@ -1,5 +1,5 @@
 import importlib.util
-import sys
+
 import pytest
 
 

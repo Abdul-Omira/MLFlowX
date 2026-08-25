@@ -1,8 +1,8 @@
 from __future__ import annotations
 
+import builtins
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List
 
 from ..config import get_settings
 
@@ -21,7 +21,7 @@ class PipelineRegistry:
         dest.write_text(Path(path).read_text())
         return dest
 
-    def list(self) -> List[str]:
+    def list(self) -> builtins.list[str]:
         if not self.root.exists():
             return []
         return [p.stem for p in sorted(self.root.glob("*.yaml"))]

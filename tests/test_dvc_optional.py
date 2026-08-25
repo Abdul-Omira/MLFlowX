@@ -1,6 +1,6 @@
 import shutil
+
 import pytest
-from pathlib import Path
 
 from mlflowx.versioning import DVC
 

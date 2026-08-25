@@ -2,8 +2,8 @@ import importlib
 import types
 
 from mlflowx.core import DAG, Node, Pipeline
-from mlflowx.plugins.ray import RayExecutor
 from mlflowx.plugins.dask import DaskExecutor
+from mlflowx.plugins.ray import RayExecutor
 
 
 def test_ray_executor_with_mock(monkeypatch):

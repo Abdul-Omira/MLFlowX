@@ -1,20 +1,20 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Dict
+from typing import Any
 
 
 @dataclass
 class HFPipeline:
     task: str
     model: str | None = None
-    kwargs: Dict[str, Any] | None = None
+    kwargs: dict[str, Any] | None = None
 
     def _load(self):
         import importlib
 
         transformers = importlib.import_module("transformers")
-        pipe = getattr(transformers, "pipeline")
+        pipe = transformers.pipeline
         return pipe(self.task, model=self.model, **(self.kwargs or {}))
 
     def predict(self, inputs):

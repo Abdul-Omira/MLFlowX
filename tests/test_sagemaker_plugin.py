@@ -1,6 +1,6 @@
 import importlib
-import types
 import io
+import types
 
 from mlflowx.plugins.sagemaker import SageMakerDeployer
 

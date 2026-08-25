@@ -10,17 +10,17 @@ Functions:
 These are intentionally lightweight and dependency-free so the scaffold runs anywhere.
 """
 
-from typing import Dict, Any
+from typing import Any
 
 
-def load(_: Dict[str, Any]) -> Dict[str, Any]:
+def load(_: dict[str, Any]) -> dict[str, Any]:
     # Simple synthetic dataset
     X = [[0.0, 1.0], [1.0, 0.0], [1.0, 1.0], [0.0, 0.0]]
     y = [1, 1, 0, 0]
     return {"X": X, "y": y}
 
 
-def train(inputs: Dict[str, Any]) -> Dict[str, Any]:
+def train(inputs: dict[str, Any]) -> dict[str, Any]:
     # Tiny threshold "model" for demonstration
     class DummyModel:
         def __init__(self) -> None:
@@ -32,7 +32,7 @@ def train(inputs: Dict[str, Any]) -> Dict[str, Any]:
     return {"model": DummyModel()}
 
 
-def evaluate(inputs: Dict[str, Any]) -> Dict[str, Any]:
+def evaluate(inputs: dict[str, Any]) -> dict[str, Any]:
     model = inputs["model"]
     X = inputs["X"]
     y = inputs["y"]

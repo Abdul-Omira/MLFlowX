@@ -1,4 +1,3 @@
-from types import SimpleNamespace
 from mlflowx.plugins.registry import PluginRegistry
 
 

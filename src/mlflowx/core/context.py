@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import List, Optional, Union, Dict, Any
+from typing import Any
 
-from ..tracking import Run
 from ..config import get_settings
+from ..tracking import Run
 
 
 @dataclass
@@ -16,11 +16,11 @@ class Context:
     and lightweight logging utilities.
     """
 
-    run: Optional[Run] = None
-    step: Optional[str] = None
+    run: Run | None = None
+    step: str | None = None
     artifacts_dir: Path = field(default_factory=lambda: get_settings().artifacts_dir)
-    logs: List[str] = field(default_factory=list)
-    config: Dict[str, Any] = field(default_factory=dict)
+    logs: list[str] = field(default_factory=list)
+    config: dict[str, Any] = field(default_factory=dict)
 
     def log(self, message: str) -> None:
         self.logs.append(message)
@@ -36,7 +36,7 @@ class Context:
         path.mkdir(parents=True, exist_ok=True)
         return path
 
-    def save_artifact(self, name: str, data: Union[str, bytes, Path]) -> Path:
+    def save_artifact(self, name: str, data: str | bytes | Path) -> Path:
         """Save an artifact under artifacts_dir/<run>/<step>/<name>.
 
         Accepts raw bytes/str or a source file path.

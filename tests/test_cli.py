@@ -1,8 +1,8 @@
-from pathlib import Path
+from textwrap import dedent
+
 from typer.testing import CliRunner
 
 from mlflowx.cli.main import app
-from textwrap import dedent
 
 
 def test_new_spec_scaffolds_file(tmp_path):

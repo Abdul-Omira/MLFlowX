@@ -8,6 +8,7 @@
 
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9--3.12-blue?logo=python)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![CI](https://github.com/Abdul-Omira/MLFlowX/actions/workflows/ci.yml/badge.svg)](https://github.com/Abdul-Omira/MLFlowX/actions/workflows/ci.yml)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 [![Docs](https://img.shields.io/badge/Docs-Available-blue?logo=markdown)](https://github.com/Abdul-Omira/MLFlowX/tree/main/docs)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)

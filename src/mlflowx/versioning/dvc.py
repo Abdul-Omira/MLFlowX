@@ -4,14 +4,13 @@ import os
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
 
 
 @dataclass
 class DVC:
     root: Path = Path(".")
 
-    def _run(self, *args: str, env: Optional[dict] = None) -> subprocess.CompletedProcess:
+    def _run(self, *args: str, env: dict | None = None) -> subprocess.CompletedProcess:
         return subprocess.run([
             "dvc",
             *args,

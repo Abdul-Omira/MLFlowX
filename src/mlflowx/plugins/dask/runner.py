@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, Any
+from typing import Any
 
 from ...core import Pipeline
 from ...core.context import Context
@@ -11,12 +11,12 @@ from ...core.context import Context
 class DaskExecutor:
     pipeline: Pipeline
 
-    def run(self, inputs: Dict[str, Any], *, run=None) -> Dict[str, Any]:
+    def run(self, inputs: dict[str, Any], *, run=None) -> dict[str, Any]:
         import importlib
 
         dask = importlib.import_module("dask")
-        delayed = getattr(dask, "delayed")
-        compute = getattr(dask, "compute") if hasattr(dask, "compute") else None
+        delayed = dask.delayed
+        compute = dask.compute if hasattr(dask, "compute") else None
 
         state = dict(inputs)
         g = self.pipeline.dag.graph()
