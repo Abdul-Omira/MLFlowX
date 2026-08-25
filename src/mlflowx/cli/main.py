@@ -67,8 +67,8 @@ def list_runs(
             keys = set()
             for r in data:
                 keys.update(["run_id", "started_at", "ended_at", "status"])  
-            with p.open("w", newline="", encoding="utf-8") as f:
-                w = DictWriter(f, fieldnames=sorted(keys))
+            with p.open("w", newline="", encoding="utf-8") as fh:
+                w = DictWriter(fh, fieldnames=sorted(keys))
                 w.writeheader()
                 for r in data:
                     w.writerow({k: r.get(k) for k in w.fieldnames})

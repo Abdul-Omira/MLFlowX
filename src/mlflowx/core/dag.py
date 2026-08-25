@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, cast
 
 import networkx as nx
 
@@ -82,10 +82,11 @@ class Pipeline:
         # Support fn(inputs) and fn(inputs, ctx)
         import inspect
 
-        params = inspect.signature(node.fn).parameters
+        fn = cast(Callable[..., dict[str, Any]], node.fn)
+        params = inspect.signature(fn).parameters
         if len(params) == 2:
-            return node.fn(inputs, ctx)
-        return node.fn(inputs)
+            return fn(inputs, ctx)
+        return fn(inputs)
 
     def _run_with_retries(self, node: Node, state: dict[str, Any], ctx: Context) -> dict[str, Any]:
         attempts = self.retries + 1

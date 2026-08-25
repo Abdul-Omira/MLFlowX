@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from importlib import metadata
 from typing import Any
@@ -26,12 +26,16 @@ class PluginRegistry:
         Returns the number of plugins loaded.
         """
         count = 0
+        selected: Iterable[metadata.EntryPoint] = []
         try:
             eps = metadata.entry_points()
-            selected = eps.select(group=group) if hasattr(eps, "select") else eps.get(group, [])
+            if hasattr(eps, "select"):
+                selected = list(eps.select(group=group))
+            else:  # pragma: no cover - Python < 3.10 fallback
+                selected = list(eps.get(group, metadata.EntryPoints()))
         except Exception:
             selected = []
-        for ep in selected:  # type: ignore[assignment]
+        for ep in selected:
             try:
                 self.register(ep.name, ep.load())
                 count += 1
